@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Giới Thiệu</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 1;
+        }
+
+        .star-container {
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            box-shadow: 
+                -2500px 1000px #fff, -100px -200px #fff, -500px 300px #fff, 1500px -800px #fff, 1200px 500px #fff,
+                -700px -1500px #fff, 200px 1800px #fff, 1800px -200px #fff, -900px 1200px #fff, -1800px -500px #fff,
+                -2000px 200px #fff, 1000px 1500px #fff, -1000px -100px #fff, -1200px 800px #fff, 2200px 200px #fff,
+                -200px -1000px #fff, 500px 2200px #fff, 1500px 1000px #fff, -1700px -1200px #fff, -2300px 1500px #fff,
+                -250px -2500px #fff;
+            animation: moveStars 15s linear infinite;
+        }
+
+        @keyframes moveStars {
+            from { transform: translateX(0); }
+            to { transform: translateX(-2000px); }
+        }
+
+        .content {
+            position: absolute;
+            z-index: 2;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .content.active {
+            opacity: 1;
+            animation: fadeIn 2s ease-in-out forwards;
+            animation-delay: 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #main-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 10rem;
+            margin: 0;
+            letter-spacing: 20px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .buttons a, .buttons button {
+            text-decoration: none;
+            color: #fff;
+            padding: 15px 30px;
+            border: 2px solid #fff;
+            border-radius: 5px;
+            background: none;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: Arial, sans-serif;
+        }
+
+        .buttons a:hover, .buttons button:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none;
+            z-index: 3;
+            transition: transform 0.3s ease;
+            opacity: 0;
+            pointer-events: none; /* Vô hiệu hóa nút khi ẩn */
+        }
+
+        .back-button.visible {
+            opacity: 1;
+            pointer-events: auto; /* Kích hoạt lại nút */
+        }
+        
+        #nothing-special-screen {
+            transform: translateX(100vw);
+            transition: transform 1s ease;
+        }
+        
+        #nothing-special-screen.visible {
+            transform: translateX(0);
+        }
+
+        .join-wplace-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 10;
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .join-wplace-box.show {
+            display: flex;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .join-wplace-box p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .join-wplace-box .link-box {
+            display: flex;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            padding: 8px;
+            overflow: hidden;
+            max-width: 350px;
+        }
+        
+        .join-wplace-box .link-box input {
+            background: none;
+            border: none;
+            color: #fff;
+            width: 100%;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+        
+        .join-wplace-box .link-box button {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            padding: 5px;
+            margin-left: 10px;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .join-wplace-box .link-box button:hover {
+            color: #4CAF50;
+        }
+        
+        .join-wplace-box .close-button {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars">
+        <div class="star-container"></div>
+    </div>
+    
+    <div id="main-screen" class="content active">
+        <h1>HI</h1>
+        <div class="buttons">
+            <button id="show-nothing-special">Nothing Special</button>
+            <button id="show-join-wplace">Join Wplace</button>
+        </div>
+    </div>
+
+    <div id="nothing-special-screen" class="content">
+        <p>Đây là nội dung của trang "Nothing Special".<br>Không có gì đặc biệt ở đây cả!</p>
+    </div>
+
+    <a href="#" class="back-button"><</a>
+
+    <div id="join-wplace-box" class="join-wplace-box">
+        <span class="close-button">&times;</span>
+        <p>Tham gia Wplace ngay!</p>
+        <div class="link-box">
+            <input type="text" id="wplace-link" value="https://wplace.live/join?id=01989f7c-c28a-756f-8d2f-a0488119b9a1" readonly>
+            <button id="copy-link">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 1H4C2.89543 1 2 1.89543 2 3V17H4V3H16V1ZM20 5H8C6.89543 5 6 5.89543 6 7V21C6 22.1046 6.89543 23 8 23H20C21.1046 23 22 22.1046 22 21V7C22 5.89543 21.1046 5 20 5ZM8 21V7H20V21H8Z" fill="currentColor"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const mainScreen = document.getElementById('main-screen');
+        const nothingSpecialScreen = document.getElementById('nothing-special-screen');
+        const joinWplaceBox = document.getElementById('join-wplace-box');
+        const showNothingSpecialBtn = document.getElementById('show-nothing-special');
+        const showJoinWplaceBtn = document.getElementById('show-join-wplace');
+        const backButton = document.querySelector('.back-button');
+        const closeButton = document.querySelector('.close-button');
+        const copyLinkBtn = document.getElementById('copy-link');
+        const wplaceLinkInput = document.getElementById('wplace-link');
+
+        // Hiển thị màn hình "Nothing Special"
+        showNothingSpecialBtn.addEventListener('click', () => {
+            mainScreen.classList.remove('active');
+            setTimeout(() => {
+                nothingSpecialScreen.classList.add('visible');
+                backButton.classList.add('visible');
+            }, 1000);
+        });
+
+        // Hiển thị box "Join Wplace"
+        showJoinWplaceBtn.addEventListener('click', () => {
+            joinWplaceBox.classList.add('show');
+        });
+
+        // Ẩn box "Join Wplace"
+        closeButton.addEventListener('click', () => {
+            joinWplaceBox.classList.remove('show');
+        });
+
+        // Nút quay về màn hình chính
+        backButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            nothingSpecialScreen.classList.remove('visible');
+            backButton.classList.remove('visible');
+            setTimeout(() => {
+                mainScreen.classList.add('active');
+            }, 1000);
+        });
+        
+        // Sao chép liên kết khi bấm nút
+        copyLinkBtn.addEventListener('click', () => {
+            wplaceLinkInput.select();
+            document.execCommand('copy');
+            alert('Đã sao chép liên kết vào clipboard!');
+        });
+        
+        // Ngăn chặn việc bấm vào box làm ẩn box
+        joinWplaceBox.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    </script>
+</body>
+      </html>
+      
